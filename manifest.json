@@ -1,0 +1,16 @@
+{
+  "name": "Antoady Brownie Points",
+  "short_name": "Antoady",
+  "description": "A pixel-art retro boyfriend XP tracker for Antoady.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a1228",
+  "theme_color": "#3aa838",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

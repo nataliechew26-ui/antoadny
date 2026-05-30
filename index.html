@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#3aa838" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Antoady" />
+  <title>Antoady Brownie Points</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-32.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- CRT scanline overlay -->
+  <div class="crt" aria-hidden="true"></div>
+
+  <!-- Pixel scenery -->
+  <div class="scenery" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+  </div>
+
+  <main class="app">
+
+    <!-- ===== HEADER / HUD ===== -->
+    <header class="hud titlebar">
+      <h1 class="game-title">ANTOADY<br><span>BROWNIE POINTS</span></h1>
+    </header>
+
+    <!-- ===== AVATAR + RANK ===== -->
+    <section class="hud avatar-panel">
+      <div class="rank-badge" id="rankBadge">🪨 Pebble Tier</div>
+
+      <div class="stage">
+        <!-- pixel scenery flanking Antoady -->
+        <div class="bush left" aria-hidden="true"></div>
+        <div class="bush right" aria-hidden="true"></div>
+
+        <div class="antoady" id="antoady">
+          <!-- Pixel boy sprite (CSS box-shadow art) -->
+          <div class="sprite" id="sprite" aria-hidden="true"></div>
+          <div class="ouch" id="ouch">OUCH!</div>
+        </div>
+      </div>
+
+      <div class="nameplate">ANTOADY</div>
+
+      <!-- progress to next rank -->
+      <div class="rank-progress">
+        <div class="bar-label">
+          <span id="rankNow">Pebble Tier</span>
+          <span id="rankNext">→ Sprouting</span>
+        </div>
+        <div class="pixelbar">
+          <div class="pixelbar-fill" id="rankFill"></div>
+        </div>
+        <div class="bar-sub" id="rankSub">0 / 200 XP</div>
+      </div>
+    </section>
+
+    <!-- ===== SCORES ===== -->
+    <section class="scores">
+      <div class="hud score-box">
+        <div class="score-cap">TODAY</div>
+        <div class="score-val" id="dailyScore">0</div>
+        <div class="score-unit">XP</div>
+      </div>
+      <div class="hud score-box alltime">
+        <div class="score-cap">ALL-TIME</div>
+        <div class="score-val" id="allTimeTotal">0</div>
+        <div class="score-unit">XP</div>
+      </div>
+    </section>
+
+    <div class="day-counter" id="dayCounter">Day 1 of Antoady being my boyfriend 💚</div>
+
+    <!-- ===== TABS ===== -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="actions">ACTIONS</button>
+      <button class="tab" data-tab="log">LOG</button>
+      <button class="tab" data-tab="data">DATA</button>
+    </nav>
+
+    <!-- ===== ACTIONS TAB ===== -->
+    <section class="tabpanel active" id="tab-actions">
+      <div class="actions" id="presetActions">
+        <button class="hud act gain" data-xp="100" data-label="Being my boyfriend today ✅">
+          <span class="act-text">Being my boyfriend today ✅</span>
+          <span class="act-xp">+100</span>
+        </button>
+        <button class="hud act gain" data-xp="40" data-label="Planned a date 🗓️">
+          <span class="act-text">Planned a date 🗓️</span>
+          <span class="act-xp">+40</span>
+        </button>
+        <button class="hud act loss" data-xp="-10" data-label="Didn't want to go to bed 😤">
+          <span class="act-text">Didn't want to go to bed 😤</span>
+          <span class="act-xp">−10</span>
+        </button>
+        <button class="hud act loss" data-xp="-50" data-label="Made me angry 😡">
+          <span class="act-text">Made me angry 😡</span>
+          <span class="act-xp">−50</span>
+        </button>
+      </div>
+
+      <!-- Custom action -->
+      <div class="hud custom">
+        <div class="custom-title">+ CUSTOM ACTION</div>
+        <input type="text" id="customLabel" maxlength="60" placeholder="What did he do?" />
+        <div class="custom-row">
+          <input type="number" id="customXp" inputmode="numeric" placeholder="XP (e.g. 25 or -15)" />
+          <button class="hud act add" id="addCustom">ADD</button>
+        </div>
+      </div>
+
+      <!-- End Day -->
+      <button class="hud endday" id="endDay">🌙 END DAY (+100 &amp; next day)</button>
+    </section>
+
+    <!-- ===== LOG TAB ===== -->
+    <section class="tabpanel" id="tab-log">
+      <div class="hud log-head">
+        <span id="logDayCounter">Day 1 of Antoady being my boyfriend</span>
+      </div>
+      <ul class="log-list" id="logList"></ul>
+      <div class="log-empty" id="logEmpty">No events yet. Give Antoady some points! 🪙</div>
+    </section>
+
+    <!-- ===== DATA TAB ===== -->
+    <section class="tabpanel" id="tab-data">
+      <div class="hud data-panel">
+        <p class="data-note">Your safety net. Export before any update, import to restore. Nothing is ever lost.</p>
+        <button class="hud act add" id="exportBtn">📋 EXPORT (copy backup)</button>
+        <button class="hud act add" id="importBtn">📥 IMPORT (paste backup)</button>
+        <textarea id="dataBox" spellcheck="false" placeholder="Backup JSON appears here / paste here…"></textarea>
+        <div class="data-msg" id="dataMsg"></div>
+        <button class="hud act loss" id="resetDay">Reset TODAY only</button>
+      </div>
+    </section>
+
+    <footer class="foot">made with 💚 for Antoady · v1</footer>
+  </main>
+
+  <!-- floating XP popup layer -->
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
